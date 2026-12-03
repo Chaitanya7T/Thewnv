@@ -4,13 +4,13 @@ body {
     margin: 0;
     padding-top: 50px;
 
-    background-image: url("images/background.jpeg");
+    /*background-image: url("images/background.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
 
-    min-height: 100vh;
+    min-height: 100vh;*/
 }
 
 .container {
