@@ -10,31 +10,45 @@ form.addEventListener("submit", async (e) => {
     const password =
         document.querySelector("#password").value;
 
-    const response =
-        await fetch(
-            "http://localhost:5000/login",
-            {
-                method: "POST",
+    const response = await fetch(
+        "https://thewnv-api.onrender.com/api/auth/login",
+        {
+            method: "POST",
 
-                headers: {
-                    "Content-Type":
-                    "application/json"
-                },
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-                body: JSON.stringify({
-                    email,
-                    password
-                })
-            }
-        );
+            body: JSON.stringify({
+                email,
+                password
+            })
+        }
+    );
 
     const data = await response.json();
 
-    localStorage.setItem(
-        "token",
-        data.token
-    );
+    if (data.token) {
 
-    window.location.href =
-        "dashboard.html";
+        localStorage.setItem(
+            "token",
+            data.token
+        );
+
+        localStorage.setItem(
+            "email",
+            email
+        );
+
+        window.location.href =
+            "dashboard.html";
+
+    } else {
+
+        alert(
+            data.message ||
+            "Login Failed"
+        );
+    }
+
 });
